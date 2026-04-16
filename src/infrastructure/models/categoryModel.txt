@@ -1,0 +1,42 @@
+import {
+    Table,
+    Column,
+    DataType,
+    Model,
+    PrimaryKey,
+    AutoIncrement,
+    AllowNull,
+    Unique,
+    HasMany,
+    BelongsToMany
+} from 'sequelize-typescript';
+import { CategoryBookModel } from './categoryBookModel';
+import { BookModel } from './bookModel';
+
+@Table({
+    tableName: "TBcategory",
+    timestamps: false,
+})
+export class CategoryModel extends Model {
+    @PrimaryKey
+    @AutoIncrement
+    @Column(DataType.INTEGER)
+    idTBcategory!: number;
+
+    @AllowNull(false)
+    @Unique
+    @Column(DataType.INTEGER)
+    cc!: number;
+
+    @AllowNull(false)
+    @Column(DataType.STRING(45))
+    category!: string;
+
+    @BelongsToMany(() => BookModel, {
+        through: () => CategoryBookModel,
+        foreignKey: 'category_id',// Clave foránea en CategoryBookModel que apunta a CategoryModel
+        otherKey: 'book_id'// Clave foránea en CategoryBookModel que apunta a BookModel
+    })
+    books?: BookModel[];// Relación muchos a muchos con BookModel a través de CategoryBookModel
+
+}

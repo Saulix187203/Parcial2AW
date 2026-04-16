@@ -1,0 +1,49 @@
+import {
+    Table,
+    Column,
+    DataType,
+    Model,
+    PrimaryKey,
+    AutoIncrement,
+    AllowNull,
+    ForeignKey,
+    BelongsTo,
+    BelongsToMany
+} from 'sequelize-typescript';
+import { UserModel } from './userModel';
+import { BookModel } from './bookModel';
+import { BookingBookModel } from './bookingBookModel';
+//ph
+@Table({
+    tableName: "TBbooking",
+    timestamps: true,
+})
+export class BookingModel extends Model {
+    @PrimaryKey
+    @AutoIncrement
+    @Column(DataType.INTEGER)
+    idTBbooking!: number;
+
+    @ForeignKey(() => UserModel)
+    @Column(DataType.INTEGER)
+    price!: number;
+
+    @AllowNull(true)
+    @Column(DataType.DATE)
+    startdate!: Date;
+
+    @AllowNull(true)
+    @Column(DataType.DATE)
+    finishdate!: Date;
+
+    @AllowNull(false)
+    @Column(DataType.BOOLEAN)
+    active!: boolean;
+
+    @BelongsToMany(() => BookModel, {
+        through: () => BookingBookModel,
+        foreignKey: 'booking_id',// Clave foránea en BookingBookModel que apunta a BookingModel
+        otherKey: 'book_id'// Clave foránea en BookingBookModel que apunta a BookModel
+    })
+    books?: BookModel[];// Relación muchos a muchos con BookModel a través de BookingBookModel
+}

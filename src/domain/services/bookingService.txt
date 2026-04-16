@@ -1,0 +1,8 @@
+import { BookingModel } from "../../infrastructure/models/bookingModel";
+import { Transaction } from "sequelize";
+
+export interface BookingService {
+    getBookingByUserId(id: number):Promise<BookingModel[]| null>;
+    createBooking(booking: Partial<BookingModel>, transaction?: Transaction):Promise<BookingModel | null>;
+    updateBooking(id: number, booking: Partial<BookingModel>):Promise<BookingModel| null>;
+}

@@ -1,0 +1,8 @@
+import { CategoryModel } from "../../infrastructure/models/categoryModel";
+
+export interface CategoryService {
+    getAllCategory():Promise<CategoryModel[]>;
+    getCategoryById(id: number):Promise<CategoryModel| null>;
+    createCategory(category: Partial<CategoryModel>):Promise<CategoryModel | null>;
+    updateCategory(id: number, category: Partial<CategoryModel>):Promise<CategoryModel| null>; 
+}

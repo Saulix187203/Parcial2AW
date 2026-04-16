@@ -1,0 +1,1 @@
+para crear este tipo de backend se necita tener enc eutna la estructura deseada para tener en orden las cosas como la base, la base de datos, los modelos, los servicios, los controladores y las rutas 

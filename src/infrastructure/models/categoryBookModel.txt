@@ -1,0 +1,35 @@
+import {
+    Table,
+    Column,
+    DataType,
+    Model,
+    PrimaryKey,
+    AutoIncrement,
+    AllowNull,
+    ForeignKey
+} from 'sequelize-typescript';
+import { AuthorModel } from './authorModel';
+import { BookModel } from './bookModel';
+import { CategoryModel } from './categoryModel';
+//profile_role
+@Table({
+    tableName: "TBcategoryBook",
+    timestamps: false,
+})
+export class CategoryBookModel extends Model {
+    @PrimaryKey
+    @AutoIncrement
+    @Column(DataType.INTEGER)
+    idTBcategoryBook!: number;
+    
+    @ForeignKey(() => CategoryModel)
+    @AllowNull(false)
+    @Column(DataType.INTEGER)
+    category_id!: number;
+
+    @ForeignKey(() => BookModel)
+    @AllowNull(false)
+    @Column(DataType.INTEGER)
+    book_id!: number;
+
+}
