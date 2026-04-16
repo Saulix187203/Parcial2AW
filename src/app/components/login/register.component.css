@@ -1,0 +1,32 @@
+.register-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+mat-card-title {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+mat-card {
+  width: 600px;
+}
+
+.register-form {
+  display: flex;
+  flex-direction:column;
+  gap: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+mat-form-field {
+  width: 100%;
+}

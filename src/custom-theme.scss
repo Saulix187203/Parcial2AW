@@ -1,0 +1,34 @@
+@use '@angular/material' as mat;
+
+
+html {
+  color-scheme: light dark;
+  @include mat.theme((
+    color: (
+      primary: mat.$cyan-palette,
+      tertiary: mat.$cyan-palette,
+      theme-type: dark,
+    ),
+    typography: Roboto,
+    density: 0
+  ));
+}
+
+:root {
+  @include mat.button-overrides((
+    filled-container-color: cyan,
+    outlined-ripple-color: cyan,
+  ));
+}
+
+:root {
+  @include mat.form-field-overrides((
+    filled-focus-label-text-color: cyan,
+    filled-focus-active-indicator-color: cyan,
+    filled-error-hover-label-text-color: cyan,
+    filled-error-hover-active-indicator-color: cyan,
+    filled-input-text-placeholder-color: cyan,
+    outlined-focus-outline-color: cyan,
+    
+  ));
+}
